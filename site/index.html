@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1640 no Parlamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE data journalism for a lay reader: loud finding first, every claim traceable to a page of the Diário
+   IDEA the bound run of the Diário das Sessões as a wall you walk along; method drawn as a metro line ("Linha 1640")
+   PICTURE the wall: 2 682 squares, one per diary, rows = years; the ones that speak of 1640 burn vermilion
+   COLOUR night reading room #0b0e1a, paper ink #f3efe6; vermilion = 1640, cobalt = the regime's "restauração", teal = material sense
+   TYPE Archivo (condensed 900 for display, normal for text) + Newsreader for words quoted from the Diário
+   LAYOUT laptop: giant figure + title over a full-width wall, figures below; phone: title, wall, figures, then chapters stacked */
+:root{color-scheme:dark;--bg:#0b0e1a;--bg2:#10142a;--card:#161c33;--ink:#f3efe6;--ink2:#a9afc4;--rule:#262d47;--base:#434b6b;--off:#1d2440;
+--a:#ff5b36;--b:#6f8cff;--c:#2fb59d;--p1:#ffb39f;--p2:#ff5b36;--p3:#c23e1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,52px);font-stretch:75%;max-width:20ch}
+h3{font-size:20px;font-stretch:90%;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--p1)}
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:60ch;margin-top:14px}
+.small{font-size:13px;color:var(--ink2)}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(18px,3vw,40px);align-items:end}
+.big{font-size:clamp(96px,19vw,250px);font-weight:900;font-stretch:62%;line-height:.82;color:var(--a);letter-spacing:-.04em}
+.hero h1{font-size:clamp(28px,3.6vw,46px);font-stretch:80%;max-width:18ch;padding-bottom:.35em}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hero h1{padding-bottom:0;margin-top:8px}}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2);margin:10px 0 0}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:20px 28px;margin-top:28px;border-top:1px solid var(--rule);padding-top:20px}
+.kpi b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:900;font-stretch:70%;line-height:1}
+.kpi span{font-size:14px;color:var(--ink2)}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:2px;overflow-x:auto;padding:6px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:12px 12px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--card)}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:26px}
+.how div{background:var(--card);border-radius:10px;padding:16px 16px 14px}
+.how svg{width:56px;height:56px;display:block;margin-bottom:10px}
+.how b{display:block;font-size:30px;font-weight:900;font-stretch:65%;color:var(--a);line-height:1}
+.scrolly{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:28px}
+.sticky{position:sticky;top:76px;align-self:start}
+.steps .st{min-height:62vh;display:flex;align-items:center}
+.st>div{background:var(--card);border-left:4px solid var(--base);border-radius:8px;padding:16px 18px;cursor:pointer;transition:border-color .2s}
+.st.on>div{border-left-color:var(--a)}
+.st b{font-size:22px;font-weight:800;font-stretch:80%;display:block;margin-bottom:4px}
+@media(max-width:820px){.scrolly{grid-template-columns:minmax(0,1fr)}.sticky{top:58px;z-index:5;background:var(--bg);padding-bottom:8px}.steps .st{min-height:auto;margin:14px 0}}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--base);border-radius:999px;min-height:44px;padding:8px 16px}
+input,select{border-radius:10px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.word{display:inline-block;font-size:clamp(46px,12.5vw,168px);font-weight:900;font-stretch:62%;line-height:1.12;padding-top:.04em;letter-spacing:-.03em;color:transparent;-webkit-background-clip:text;background-clip:text;margin:0}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:end;border-bottom:1px solid var(--rule);padding:10px 0}
+.wrow .n{font-size:14px;color:var(--ink2);text-align:right;white-space:nowrap}
+@media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr)}.wrow .n{text-align:left}}
+.quote{font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.4}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.qs div{border-top:4px solid;padding-top:10px}
+.staff{display:grid;grid-template-columns:13em minmax(0,1fr);gap:10px;align-items:center;border-bottom:1px solid var(--rule);min-height:46px}
+.staff .l{font-size:14px;font-weight:600}.staff .l span{display:block;font-weight:400;color:var(--ink2);font-size:13px}
+.staff .t{position:relative;height:40px}
+.staff .t i{position:absolute;top:50%;border-radius:50%;background:var(--a);transform:translate(-50%,-50%);opacity:.9}
+.staff .t::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--rule)}
+@media(max-width:600px){.staff{grid-template-columns:minmax(0,1fr);gap:0;padding-top:8px}}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-left:calc(13rem + 10px)}
+@media(max-width:600px){.axis{margin-left:0}}
+.sp{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--rule);font-size:14px}
+.sp button{all:unset;cursor:pointer;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp button:hover{color:var(--p1)}
+.sp .tr{position:relative;height:16px}
+.sp .tr s{position:absolute;top:7px;height:2px;background:var(--base);text-decoration:none}
+.sp .tr i{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--a)}
+.sp .v{text-align:right;font-variant-numeric:tabular-nums}
+.cloud{line-height:1.08;padding:4px 0}
+.cloud button{all:unset;cursor:pointer;margin:0 .22em;font-weight:800;font-stretch:70%;color:var(--ink)}
+.cloud button:hover,.cloud button:focus-visible{color:var(--a)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.card{background:var(--card);border-radius:10px;padding:14px 16px;text-align:left;border:0;min-height:0}
+.card ol{margin:6px 0 0;padding-left:1.5em;font-size:14px}.card li span{color:var(--ink2);font-size:12px;margin-left:5px}
+.hint{border-left:4px solid var(--b);background:var(--card);border-radius:8px;padding:12px 16px;font-size:15px;margin:14px 0}
+.hint b{color:var(--b)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.bar{height:8px;background:var(--a);border-radius:0 4px 4px 0;min-width:1px}
+.psg{border-bottom:1px solid var(--rule);padding:16px 0}
+.psg .meta{font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:6px}
+.psg .txt{font-family:Newsreader,Georgia,serif;font-size:18px;line-height:1.5;max-width:78ch}
+.psg mark{background:color-mix(in srgb,var(--a) 30%,transparent);color:var(--ink);padding:0 2px;border-radius:3px}
+.psg mark.o{background:none;text-decoration:underline dotted var(--ink2)}
+.chip{font-size:12px;border:1px solid var(--base);border-radius:999px;padding:2px 9px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+#tip{position:fixed;pointer-events:none;z-index:60;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;max-width:300px;opacity:0;transition:opacity .12s}
+details{border-top:1px solid var(--rule)}details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;font-size:17px}
+pre{background:var(--card);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.5}
+code{font-size:.92em;overflow-wrap:anywhere}
+.mcols{columns:2 400px;column-gap:48px;margin-top:6px}.mcols>div{display:contents}.mcols>div>div{break-inside:avoid}
+.lab{border:1px solid var(--rule);border-radius:14px;padding:clamp(14px,3vw,28px);margin-top:24px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--rule);color:var(--ink2);font-size:13px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--ink2)}.sp{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em}}
+@media(prefers-reduced-motion:no-preference){.st>div{transition:border-color .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band" style="padding-bottom:28px"><div class="wrap">
+  <div class="hero"><div class="big" id="bigpct">89%</div><h1 id="h1">dos diários da Assembleia Nacional nunca falam da Restauração de 1640.</h1></div>
+  <p class="lede" id="lede">Um computador leu, um a um, os 2 682 Diários das Sessões do Estado Novo, de 1935 a 1974, à procura dos Restauradores, do 1.º de Dezembro, de D. João IV e de tudo o que toca a 1640.</p>
+  <div class="fig" id="f-wall0" style="margin-top:22px;min-height:0" role="img" aria-label="Muro de 2682 quadrados, um por diário; linhas são anos de 1935 a 1974; os quadrados vermelhos são diários que falam da Restauração"></div>
+  <div class="key"><span><i style="background:var(--a)"></i>diário que fala da Restauração</span><span><i style="background:var(--off)"></i>diário sem qualquer menção</span><span><i style="background:var(--base)"></i>só a Praça dos Restauradores</span><span>Cada quadrado é um diário · cada linha é um ano</span></div>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+<nav aria-label="Capítulos"><a href="#como">Como lemos</a><a href="#muro">O muro</a><a href="#quando">Quando</a><a href="#palavra">Uma palavra, três sentidos</a><a href="#temas">Temas</a><a href="#quem">Quem</a><a href="#vocab">Vocabulário</a><a href="#lab">Laboratório de IA</a><a href="#arquivo">Arquivo</a><a href="#dados">Dados</a><a href="#metodo">Metodologia</a></nav>
+
+<section class="band alt" id="como"><div class="wrap">
+  <h2>Como se lê um arquivo inteiro sem o ler à mão</h2>
+  <p class="lede">Quatro passos. Nenhum exige saber programação para ser compreendido.</p>
+  <div class="how" id="how"></div>
+</div></section>
+
+<section class="band" id="muro"><div class="wrap">
+  <h2 id="h-muro">O silêncio é a regra: percorra o muro</h2>
+  <p class="lede">Cada quadrado é um número do Diário das Sessões. Avance pelos passos e o muro acende-se.</p>
+  <div class="scrolly">
+    <div class="sticky"><div class="fig" id="f-wall1" style="min-height:0" role="img" aria-label="Muro dos diários com destaque conforme o passo"></div><p class="small" id="wall1-cap" style="margin-top:8px"></p></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="quando"><div class="wrap">
+  <h2 id="h-quando">Um terramoto em 1940, réplicas cada vez mais fracas</h2>
+  <p class="lede" id="p-quando"></p>
+  <div class="controls" role="group" aria-label="Escala do gráfico"><button id="b-pm" aria-pressed="true">Por milhão de palavras</button><button id="b-abs" aria-pressed="false">Número de menções</button></div>
+  <div class="fig" id="f-seis" style="min-height:360px" role="img" aria-label="Menções à Restauração por ano, 1935–1974"></div>
+  <div class="hint"><b>Como ler.</b> A linha sobe quando o Parlamento fala mais de 1640. «Por milhão de palavras» corrige o facto de os diários dos anos 70 terem três vezes mais texto do que os dos anos 30: é a medida justa para comparar anos.</div>
+  <h3 style="margin-top:26px">Legislatura a legislatura</h3>
+  <div class="scroll"><table class="stack" id="t-legs"></table></div>
+</div></section>
+
+<section class="band" id="palavra"><div class="wrap">
+  <h2>«Restauração» quase nunca quer dizer 1640</h2>
+  <p class="lede" id="p-palavra"></p>
+  <div class="key"><span><i style="background:var(--a)"></i>a Restauração de 1640</span><span><i style="background:var(--b)"></i>a «restauração» do próprio regime</span><span><i style="background:var(--c)"></i>restaurar coisas: igrejas, comarcas, serviços</span></div>
+  <div id="words" style="margin-top:10px"></div>
+  <div class="qs">
+    <div style="border-color:var(--a)"><p class="small">1640 · 23 de Março de 1955</p><p class="quote">«já tínhamos feito a Restauração de 1640»</p></div>
+    <div style="border-color:var(--b)"><p class="small">o regime · 3 de Abril de 1935</p><p class="quote">«à magnífica tentativa de restauração nacional, que êle empreendia»</p></div>
+    <div style="border-color:var(--c)"><p class="small">material · 28 de Fevereiro de 1935</p><p class="quote">«solicitando a restauração da sua comarca»</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="temas"><div class="wrap">
+  <h2>Da festa de 1940 a Castela e à dinastia</h2>
+  <p class="lede">Primeiro, 1640 é uma data para comemorar. Depois de 1945, passa a ser falado como luta contra Castela e como história da dinastia de Bragança.</p>
+  <div class="grid2" style="margin-top:20px">
+    <div><h3>Os campos de significado</h3><p class="small">Quantas vezes cada campo é mais frequente nas passagens sobre 1640 do que no resto dos debates (escala logarítmica; ×1 = igual).</p><div class="fig" id="f-slope" style="min-height:430px" role="img" aria-label="Sobre-representação de dez campos lexicais em três períodos"></div></div>
+    <div><h3>A partitura de 1640</h3><p class="small">Sete temas, quarenta anos. Cada nota é um ano; o tamanho é o número de menções confirmadas.</p><div id="score"></div><div class="axis"><span>1935</span><span>1945</span><span>1955</span><span>1965</span><span>1974</span></div></div>
+  </div>
+  <details style="margin-top:26px"><summary>Todos os termos pesquisados, com contagens</summary><p class="small">«Encontradas» = ocorrências no texto; «confirmadas» = as que se referem de facto à Restauração após a desambiguação.</p><div class="scroll"><table class="stack" id="t-terms"></table></div></details>
+</div></section>
+
+<section class="band" id="quem"><div class="wrap">
+  <div class="grid2">
+    <div><h2>Quem levou 1640 ao plenário</h2><p class="lede" id="p-quem"></p><p class="small">Linha = primeiro e último ano em que o orador o mencionou; círculo = volume. Clique num nome para ler as passagens.</p></div>
+    <div id="speakers"></div>
+  </div>
+  <div class="grid2" style="margin-top:44px">
+    <div><h2 style="font-size:clamp(26px,3vw,38px)">O 1.º de Dezembro quase não se nota</h2><p class="lede" id="p-cal"></p></div>
+    <div class="fig" id="f-months" style="min-height:260px" role="img" aria-label="Passagens por 100 diários em cada mês"></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="vocab"><div class="wrap">
+  <h2>As palavras que gravitam à volta de 1640</h2>
+  <p class="lede">Palavras invulgarmente frequentes junto das menções à Restauração, quando comparadas com tudo o resto que se disse no mesmo período. Quanto maior, mais forte a ligação. Toque numa palavra para a encontrar no arquivo.</p>
+  <div class="grid2" id="clouds" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:18px"></div>
+  <details style="margin-top:22px"><summary>Colocações de «Restauração», «1640», «Dezembro» e «independência»</summary><div class="scroll"><table class="stack" id="t-coll"></table></div></details>
+</div></section>
+
+<section class="band" id="lab"><div class="wrap">
+  <h2>Laboratório: como uma IA lê o significado</h2>
+  <p class="lede">Aqui os gráficos são instrumentos. Cada bloco explica primeiro, em linguagem simples, o que o computador está a fazer.</p>
+  <div class="lab">
+    <h3>1 · O mapa semântico das passagens</h3>
+    <div class="hint"><b>Para leigos.</b> Um modelo de linguagem transforma cada passagem numa lista de 768 números que resume o seu sentido. Passagens com sentidos parecidos recebem números parecidos e ficam perto neste mapa. Ninguém lhe disse os temas: os grupos surgem sozinhos.</div>
+    <div class="key" id="leg-map"></div>
+    <div class="fig" id="f-map" style="min-height:480px" role="img" aria-label="Mapa semântico das passagens"></div>
+    <div id="map-pick" class="hint" style="border-left-color:var(--a)">Toque num ponto para ler a passagem.</div>
+    <div class="cards" id="clusters" style="margin-top:14px"></div>
+  </div>
+  <div class="lab">
+    <h3>2 · Word2vec: o que significa uma palavra pelas companhias que tem</h3>
+    <div class="hint"><b>Para leigos.</b> O computador leu os 41 milhões de palavras e aprendeu, para cada uma, com que outras costuma aparecer. Palavras com companhias parecidas ficam «vizinhas». Treinámos um modelo por período para ver o sentido a deslocar-se.</div>
+    <p id="w2v-read"></p>
+    <div class="controls" id="w2v-seeds"></div>
+    <div class="cards" id="w2v-cols"></div>
+    <h3 style="margin-top:24px">Constelações (modelo do corpus completo)</h3>
+    <p class="small">Palavra ao centro, os seus 12 vizinhos à volta; quanto mais perto, mais parecido o uso.</p>
+    <div class="cards" id="radials" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))"></div>
+    <h3 style="margin-top:24px">Que palavras mudaram mais de sentido entre 1935–45 e 1961–74</h3>
+    <p class="small">Distância entre o uso da palavra no primeiro e no último período (0 = igual; maior = mudou mais).</p>
+    <div id="drift"></div>
+  </div>
+  <div class="lab">
+    <h3>3 · A rede: que palavras aparecem juntas</h3>
+    <div class="hint"><b>Para leigos.</b> Duas palavras ficam ligadas quando surgem na mesma passagem mais vezes do que o acaso faria esperar. Passe o dedo ou o cursor sobre uma palavra para ver as suas ligações.</div>
+    <div class="fig" id="f-net" style="min-height:520px" role="img" aria-label="Rede de coocorrência"></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="arquivo"><div class="wrap">
+  <h2>O arquivo: todas as passagens, com ligação ao original</h2>
+  <p class="lede">Cada passagem abre a página correspondente do Diário em debates.parlamento.pt. Os termos encontrados estão realçados.</p>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Procurar texto, orador ou data (1940-12)…" style="flex:1 1 240px" aria-label="Procurar">
+    <select id="fcls" aria-label="Tipo"><option value="hist">Restauração (1640)</option><option value="topo">Toponímia (Restauradores)</option><option value="">Ambos</option></select>
+    <select id="fcat" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+    <select id="fper" aria-label="Período"><option value="">1935–1974</option></select>
+    <button id="freset">Limpar</button>
+  </div>
+  <p class="small" id="arch-count" aria-live="polite"></p>
+  <div id="arch"></div>
+  <button id="more" style="margin-top:14px">Mostrar mais</button>
+</div></section>
+
+<section class="band" id="dados"><div class="wrap">
+  <h2>Os dados, prontos para o GitHub</h2>
+  <p class="lede">Tudo o que está nesta página sai de ficheiros abertos: o corpus, o léxico, cada decisão do classificador, as revisões manuais e as tabelas finais. O repositório reproduz o site de raiz.</p>
+  <div class="scroll" style="margin-top:16px"><table class="stack" id="t-files"></table></div>
+  <h3 style="margin-top:26px">Reproduzir em cinco comandos</h3>
+<pre><code>git clone https://github.com/&lt;utilizador&gt;/restauracao-assembleia-nacional
+cd restauracao-assembleia-nacional
+pip install -r requirements.txt
+bash scripts/unpack_corpus.sh       # ou: python scripts/crawl_catalog.py && python scripts/download.py
+bash scripts/run_all.sh             # extrai, classifica, analisa e regenera site/</code></pre>
+</div></section>
+
+<section class="band alt" id="metodo"><div class="wrap">
+  <h2>Metodologia técnica: a Linha 1640</h2>
+  <p class="lede">O processamento como uma linha de metro: cada estação é um script, cada troço transforma os dados. Toque numa estação para saltar para a sua descrição.</p>
+  <div class="fig" id="f-metro" style="min-height:220px;margin-top:18px" role="img" aria-label="Diagrama do pipeline de análise em forma de linha de metro"></div>
+  <div id="method"></div>
+</div></section>
+<footer><div class="wrap">Análise computacional dos Diários das Sessões da Assembleia Nacional (1935–1974). Fonte: <a href="https://debates.parlamento.pt/catalogo/r2/dan" target="_blank" rel="noopener">debates.parlamento.pt</a>, Assembleia da República. Textos OCR do arquivo; contagens e classificações automáticas com revisão manual parcial — confirme no original antes de citar.</div></footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=0)=>Number(n).toLocaleString('pt-PT',{maximumFractionDigits:d,minimumFractionDigits:d});
+const tip=$('#tip');
+const showTip=(e,h)=>{const pt=e.touches?e.touches[0]:e;tip.innerHTML=h;tip.style.opacity=1;const r=tip.getBoundingClientRect();let x=pt.clientX+14,y=pt.clientY+14;if(x+r.width>innerWidth-8)x=pt.clientX-r.width-14;if(y+r.height>innerHeight-8)y=pt.clientY-r.height-14;tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,y)+'px'};
+const hideTip=()=>tip.style.opacity=0;
+const figs=[];
+function fig(id,draw){const s=document.getElementById(id);const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');s.appendChild(sv);let lw=0;const run=(force)=>{const W=s.clientWidth;if(!W)return;if(W===lw&&force!==true)return;lw=W;draw(sv,W,s.clientHeight,s)};const ro=new ResizeObserver(()=>run());ro.observe(s);const f=()=>run(true);figs.push(f);return f}
+const colPath=(x0,base,yy,bw)=>{const hh=base-yy;if(hh<=0)return'';const r=Math.min(4,bw/2,hh);return `M${x0},${base}V${yy+r}q0,${-r} ${r},${-r}h${bw-2*r}q${r},0 ${r},${r}V${base}Z`};
+const RN={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10,XI:11};const perOf=l=>RN[l]<=3?0:RN[l]<=7?1:2;
+const PCOL=['var(--p1)','var(--p2)','var(--p3)'];
+
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('passages.json').then(r=>r.json())]).then(([D,P])=>render(D,P)).catch(e=>{$('#lede').textContent='Não foi possível carregar os dados: '+e});
+
+function render(D,P){
+const C=D.corpus,K=D.counts,S=D.series,per=D.periods;
+const iss=D.issues;const hits=iss.filter(d=>d[1]>0);
+const pct=100-hits.length/iss.length*100;
+$('#bigpct').textContent=fmt(Math.round(pct))+'%';
+$('#lede').innerHTML=`Um computador leu, um a um, os ${fmt(C.docs)} Diários das Sessões do Estado Novo, de 1935 a 1974 — ${fmt(C.pages)} páginas, ${fmt(C.tokens/1e6,1)} milhões de palavras — à procura dos Restauradores, do 1.º de Dezembro, de D. João IV e de tudo o que toca a 1640. Só <b style="color:var(--ink)">${fmt(hits.length)}</b> diários o fazem.`;
+$('#kpis').innerHTML=[[fmt(C.docs),'diários lidos'],[fmt(hits.length),'falam de 1640'],[fmt(K.hist_pass),'passagens encontradas'],[fmt(K.hist_occ),'menções confirmadas'],['1940','o ano em que mais se falou'],[fmt(D.senses.reduce((a,r)=>a+r.hist,0)/D.senses.reduce((a,r)=>a+r.hist+r.regime+r.other,0)*100)+'%','das «restaurações» são a de 1640']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+
+// ---------- the wall (shared)
+const years=[...new Set(iss.map(d=>+d[0].slice(0,4)))].sort((a,b)=>a-b);
+const byY={};iss.forEach(d=>{const y=+d[0].slice(0,4);(byY[y]=byY[y]||[]).push(d)});
+const maxC=Math.max(...years.map(y=>byY[y].length));
+function wall(sv,W,cont,state,maxH){const lab=W<520?30:40;let best=null;
+ for(const wr of [1,2,3]){const cols=Math.ceil(maxC/wr),yg=wr>1?.8:0,c=Math.min(14,(W-lab)/cols,maxH/(years.length*(wr+yg)));if(!best||c>best.c*1.25)best={wr,cols,c,yg}}
+ const {wr,cols,yg}=best,cell=Math.max(2.4,best.c),gap=cell>5?1.5:.6,blk=cell*(wr+yg),Hh=Math.ceil(years.length*blk+2);if(Math.abs(cont.clientHeight-Hh)>1)cont.style.height=Hh+'px';
+ const hl=state.hl||(()=>true);let s='';
+ years.forEach((y,r)=>{const y0=r*blk;if(y%5===0||y===1974)s+=`<text x="${lab-8}" y="${y0+cell*.85}" font-size="${Math.max(10,Math.min(12,cell+4))}" text-anchor="end" fill="var(--ink2)">${y}</text>`;
+  byY[y].forEach((d,c)=>{const on=hl(y,d),rr=Math.floor(c/cols),cc=c%cols;const f=state.lit&&d[1]>0?'var(--a)':(state.lit&&d[2]>0?'var(--base)':'var(--off)');s+=`<rect x="${(lab+cc*cell).toFixed(1)}" y="${(y0+rr*cell).toFixed(1)}" width="${(cell-gap).toFixed(1)}" height="${(cell-gap).toFixed(1)}" rx="${cell>6?1.5:0}" fill="${f}" opacity="${on?1:.16}"/>`})});
+ s+=`<rect class="hov" x="${lab}" y="0" width="${W-lab}" height="${Hh}" fill="transparent"/>`;sv.innerHTML=s;
+ const hv=sv.querySelector('.hov');const pick=e=>{const pt=e.touches?e.touches[0]:e;const r=sv.getBoundingClientRect();const px=pt.clientX-r.left-lab,py=pt.clientY-r.top;const rw=Math.floor(py/blk),sub=Math.floor((py-rw*blk)/cell);if(sub>=wr||px<0)return null;const y=years[rw];const c=sub*cols+Math.floor(px/cell);return y&&Math.floor(px/cell)<cols?byY[y][c]:null};
+ hv.onmousemove=e=>{const d=pick(e);if(d)showTip(e,`<b>${esc(d[0])}</b> · Diário n.º ${esc(d[3])}<br>${d[1]?d[1]+' passage'+(d[1]>1?'ns':'m')+' sobre 1640':(d[2]?'só a Praça dos Restauradores (topónimo)':'sem menções')}${d[1]?'<br><span style="opacity:.7">Clique para ler</span>':''}`);else hideTip()};
+ hv.onmouseleave=hideTip;hv.onclick=e=>{const d=pick(e);if(d&&(d[1]||d[2])){$('#q').value=d[0];$('#fcls').value='';applyF();location.hash='arquivo'}}}
+fig('f-wall0',(sv,W,H,c)=>wall(sv,W,c,{lit:true},W<600?600:470));
+// scrolly
+const rng=(a,b)=>iss.filter(d=>{const y=+d[0].slice(0,4);return y>=a&&y<=b});
+const cnt=(a,b)=>{const r=rng(a,b);return [r.length,r.filter(d=>d[1]>0).length,r.reduce((s,d)=>s+d[1],0)]};
+const [n40,h40,p40]=cnt(1938,1941),[n61,h61,p61]=cnt(1961,1974),[n68,h68,p68]=cnt(1968,1968),[n44,h44]=cnt(1944,1945);
+const top=[...hits].sort((a,b)=>b[1]-a[1]).slice(0,3);
+const steps=[
+ {t:'2 682 diários',d:`De Janeiro de 1935 a Abril de 1974, a Assembleia Nacional publicou ${fmt(C.docs)} números do Diário das Sessões. Aqui estão todos, em cinzento.`,st:{lit:false},cap:'Todos os diários, sem destaque.'},
+ {t:`${fmt(hits.length)} acendem-se`,d:`Estes são os que falam, pelo menos uma vez, da Restauração de 1640, dos seus heróis, da sua guerra ou da sua memória. Os outros ${fmt(iss.length-hits.length)} ficam em silêncio.`,st:{lit:true},cap:'A vermelho: diários com pelo menos uma passagem sobre 1640.'},
+ {t:'1938–1941: o Duplo Centenário',d:`O regime celebra em 1940 os 800 anos da Fundação e os 300 da Restauração. Nestes quatro anos, ${fmt(h40)} dos ${fmt(n40)} diários falam de 1640 (${fmt(h40/n40*100)}%), muitas vezes para discutir as verbas das Comemorações Centenárias.`,st:{lit:true,hl:y=>y>=1938&&y<=1941},cap:'Destaque: 1938 a 1941.'},
+ {t:'1944–1945: o quase silêncio',d:`No fim da Segunda Guerra Mundial, só ${fmt(h44)} de ${fmt(n44)} diários tocam no tema. O muro apaga-se.`,st:{lit:true,hl:y=>y>=1944&&y<=1945},cap:'Destaque: 1944 e 1945.'},
+ {t:'1961–1974: a guerra colonial',d:`Durante a guerra em África, 1640 aparece em ${fmt(h61)} de ${fmt(n61)} diários (${fmt(h61/n61*100)}%). Quando surge, é muitas vezes ao lado de Ourique e Aljubarrota, como prova de que a nação resiste.`,st:{lit:true,hl:y=>y>=1961},cap:'Destaque: 1961 a 1974.'},
+ {t:'1968: os 300 anos da paz com Castela',d:`Num só ano, ${fmt(h68)} diários e ${fmt(p68)} passagens. A 13 de Fevereiro, o deputado António Cruz assinala os três séculos do tratado de 1668, que pôs fim à Guerra da Restauração, num longo discurso sobre Montes Claros, o Ameixial e as Linhas de Elvas.`,st:{lit:true,hl:y=>y===1968},cap:'Destaque: 1968.'},
+ {t:'Os diários mais intensos',d:`O máximo num só número é ${top[0][1]} passagens (${esc(top[0][0])}). Seguem-se ${esc(top[1][0])} (${top[1][1]}) e ${esc(top[2][0])} (${top[2][1]}). Toque no muro para abrir qualquer um.`,st:{lit:true,hl:(y,d)=>d[1]>=3},cap:'Destaque: diários com 3 ou mais passagens.'}];
+$('#steps').innerHTML=steps.map((s,i)=>`<div class="st${i===0?' on':''}" data-i="${i}"><div role="button" tabindex="0"><b>${esc(s.t)}</b>${s.d}</div></div>`).join('');
+let wstate=steps[0].st;const drawW1=fig('f-wall1',(sv,W,H,c)=>wall(sv,W,c,wstate,innerWidth<820?Math.max(200,innerHeight*.4):Math.max(300,innerHeight-190)));
+const setStep=i=>{wstate=steps[i].st;document.querySelectorAll('.st').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));$('#wall1-cap').textContent=steps[i].cap;drawW1()};
+$('#wall1-cap').textContent=steps[0].cap;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setStep(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.st').forEach(x=>{io.observe(x);x.firstElementChild.onclick=()=>setStep(+x.dataset.i);x.firstElementChild.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setStep(+x.dataset.i)}}});
+
+// ---------- how we read (pictograms)
+const ico=[
+ `<svg viewBox="0 0 56 56"><g fill="none" stroke="var(--ink)" stroke-width="2"><rect x="12" y="8" width="28" height="36" rx="2" fill="var(--bg2)"/><rect x="16" y="12" width="28" height="36" rx="2" fill="var(--card)"/></g><g stroke="var(--ink2)" stroke-width="2"><path d="M21 20h18M21 26h18M21 32h12"/></g></svg>`,
+ `<svg viewBox="0 0 56 56"><circle cx="24" cy="24" r="12" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M33 33l12 12" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><text x="24" y="28" font-size="10" text-anchor="middle" fill="var(--a)" style="stroke:none;font-weight:800">1640</text></svg>`,
+ `<svg viewBox="0 0 56 56">${[...Array(16)].map((_,i)=>`<circle cx="${10+(i%4)*12}" cy="${10+Math.floor(i/4)*12}" r="${i===5||i===10?5:3}" fill="${i===5||i===10?'var(--a)':'var(--b)'}"/>`).join('')}</svg>`,
+ `<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="20" fill="none" stroke="var(--c)" stroke-width="3"/><path d="M18 29l7 7 13-15" fill="none" stroke="var(--c)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`];
+const src=K.src||{};
+$('#how').innerHTML=[
+ [fmt(C.docs),'diários descarregados','O texto integral de cada número foi exportado do site do Parlamento: '+fmt(C.pages)+' páginas digitalizadas por OCR.'],
+ [String(D.terms.length),'expressões procuradas','Restauradores, 1640, 1.º de Dezembro, D. João IV, conjurados, Montes Claros, domínio filipino, Duplo Centenário… em 7 temas. Resultado: '+fmt(K.cand_occ)+' ocorrências candidatas.'],
+ ['IA','separa os sentidos','«1 de Dezembro» pode ser a data de um decreto; «restauração» pode ser de uma igreja. Um modelo de linguagem e um classificador decidem caso a caso.'],
+ [fmt(K.hist_occ),'menções confirmadas',`${fmt(src.regra||0)} por regras, ${fmt(src.modelo||0)} pelo classificador e ${fmt(src['revisão']||0)} por revisão manual. Tudo pode ser verificado no arquivo.`]
+].map((r,i)=>`<div>${ico[i]}<b>${esc(r[0])}</b><h3 style="margin:2px 0 6px">${esc(r[1])}</h3><p class="small" style="margin:0">${esc(r[2])}</p></div>`).join('');
+
+// ---------- seismograph
+let mode='pm';const EV=[[1940,'Duplo Centenário'],[1945,'fim da II Guerra'],[1961,'guerra colonial'],[1968,'Marcelo Caetano'],[1974,'25 de Abril']];
+const drawSeis=fig('f-seis',(sv,W,Hh)=>{const m={l:40,r:W<520?10:24,t:44,b:28},w=W-m.l-m.r,h=Hh-m.t-m.b,key=mode==='pm'?'hist_pm':'hist';const mx=Math.max(...S.map(d=>d[key]))*1.1;
+ const X=y=>m.l+(y-1935)/(1974-1935)*w,Y=v=>m.t+h-v/mx*h;let s='';const step=mode==='pm'?20:10;
+ for(let v=0;v<=mx;v+=step)s+=`<line x1="${m.l}" x2="${m.l+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="var(--ink2)">${v}</text>`;
+ EV.forEach(([y,l],i)=>{if(W<520&&i%2)return;s+=`<line x1="${X(y)}" x2="${X(y)}" y1="${m.t-6}" y2="${m.t+h}" stroke="var(--base)"/><text x="${X(y)}" y="${m.t-12-(i%2)*14}" font-size="12" text-anchor="${y>1970?'end':'middle'}" fill="var(--ink2)">${y} · ${l}</text>`});
+ const pts=S.map(d=>[X(d.y),Y(d[key])]);const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
+ s+=`<path d="${line}L${pts.at(-1)[0]},${m.t+h}L${pts[0][0]},${m.t+h}Z" fill="var(--a)" opacity=".14"/><path d="${line}" fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const pk=S.reduce((a,b)=>b[key]>a[key]?b:a);s+=`<circle cx="${X(pk.y)}" cy="${Y(pk[key])}" r="5" fill="var(--a)" stroke="var(--bg)" stroke-width="2"/><text x="${X(pk.y)+9}" y="${Y(pk[key])+4}" font-size="13" font-weight="700" fill="var(--ink)">${pk.y}: ${fmt(pk[key],mode==='pm'?1:0)}</text>`;
+ [1935,1945,1955,1965,1974].forEach(y=>s+=`<text x="${X(y)}" y="${Hh-6}" font-size="12" text-anchor="middle" fill="var(--ink2)">${y}</text>`);
+ s+=`<line x1="${m.l}" x2="${m.l+w}" y1="${m.t+h}" y2="${m.t+h}" stroke="var(--base)"/><line class="ch" x1="0" x2="0" y1="${m.t}" y2="${m.t+h}" stroke="var(--ink)" opacity="0"/><circle class="cd" r="5" fill="var(--ink)" opacity="0"/><rect class="hov" x="${m.l}" y="${m.t}" width="${w}" height="${h}" fill="transparent"/>`;sv.innerHTML=s;
+ const hv=sv.querySelector('.hov'),ch=sv.querySelector('.ch'),cd=sv.querySelector('.cd');
+ const mv=e=>{const pt=e.touches?e.touches[0]:e;const r=sv.getBoundingClientRect();const y=Math.round(1935+(pt.clientX-r.left-m.l)/w*39);const d=S.find(z=>z.y===y);if(!d)return;ch.setAttribute('x1',X(y));ch.setAttribute('x2',X(y));ch.setAttribute('opacity',.4);cd.setAttribute('cx',X(y));cd.setAttribute('cy',Y(d[key]));cd.setAttribute('opacity',1);
+  showTip(e,`<b>${d.y}</b><br>${fmt(d.hist)} menções em ${fmt(d.hist_pass)} passagens<br>${fmt(d.hist_docs)} de ${fmt(d.docs)} diários<br>${fmt(d.hist_pm,1)} por milhão de palavras`)};
+ hv.onmousemove=mv;hv.ontouchstart=mv;hv.onmouseleave=()=>{hideTip();ch.setAttribute('opacity',0);cd.setAttribute('opacity',0)}});
+$('#b-pm').onclick=()=>{mode='pm';$('#b-pm').setAttribute('aria-pressed',true);$('#b-abs').setAttribute('aria-pressed',false);drawSeis()};
+$('#b-abs').onclick=()=>{mode='abs';$('#b-abs').setAttribute('aria-pressed',true);$('#b-pm').setAttribute('aria-pressed',false);drawSeis()};
+const pk=S.reduce((a,b)=>b.hist_pm>a.hist_pm?b:a),L=D.legs;
+$('#p-quando').innerHTML=`Em ${pk.y} o Parlamento falou de 1640 ${fmt(pk.hist_pm,0)} vezes por cada milhão de palavras. Na II Legislatura (1938–1942) a média foi de ${fmt(L[1].pm,0)}; nas VIII e X Legislaturas, em plena guerra colonial, desceu para ${fmt(L[7].pm,0)}.`;
+const lmax=Math.max(...L.map(l=>l.pm));
+$('#t-legs').innerHTML=`<thead><tr><th>Legislatura</th><th>Anos</th><th class="n">Diários</th><th class="n">Passagens</th><th class="n">Por milhão</th><th style="width:34%"></th></tr></thead><tbody>`+L.map(l=>`<tr><td>${l.leg}</td><td>${l.years}</td><td class="n">${fmt(l.docs)}</td><td class="n">${fmt(l.hist_pass)}</td><td class="n">${fmt(l.pm,1)}</td><td><div class="bar" style="width:${l.pm/lmax*100}%"></div></td></tr>`).join('')+'</tbody>';
+
+// ---------- the word
+const tot=D.senses.reduce((a,r)=>a+r.hist+r.regime+r.other,0),th=D.senses.reduce((a,r)=>a+r.hist,0);
+$('#p-palavra').innerHTML=`A palavra aparece ${fmt(tot)} vezes. Só ${fmt(th)} — uma em cada ${fmt(tot/th,0)} — falam de 1640. O regime chamava «restauração» à sua própria obra (financeira, nacional, moral) e o Parlamento usava-a sobretudo para pedir obras e serviços. Abaixo, a palavra pintada na proporção exata dos seus sentidos em cada período.`;
+$('#words').innerHTML=D.senses.map(r=>{const t=r.hist+r.regime+r.other,a=r.hist/t*100,b=a+r.regime/t*100;return `<div class="wrow"><div><p class="word" style="background-image:linear-gradient(90deg,var(--a) 0 ${a}%,var(--b) ${a}% ${b}%,var(--c) ${b}% 100%)" role="img" aria-label="${esc(r.period)}: ${fmt(a)}% 1640, ${fmt(r.regime/t*100)}% regime, ${fmt(r.other/t*100)}% material">RESTAURAÇÃO</p></div><div class="n"><b style="color:var(--ink)">${esc(r.period)}</b><br>${fmt(a)}% · ${fmt(r.regime/t*100)}% · ${fmt(r.other/t*100)}%<br>${fmt(t)} ocorrências</div></div>`}).join('');
+
+// ---------- slope of lexical fields
+const F=D.fields,FN=D.field_names,HI={'Espanha e Castela':'var(--a)','Monarquia e dinastia':'var(--a)','Comemoração e memória':'var(--b)'};
+fig('f-slope',(sv,W,Hh)=>{const m={l:W<520?40:56,r:W<520?110:170,t:24,b:28},w=W-m.l-m.r,h=Hh-m.t-m.b;const lv=F.flatMap(f=>FN.map(n=>Math.log2(f[n].ratio||1)));const lo=Math.min(-1,...lv),hi=Math.max(...lv)+.2;
+ const X=i=>m.l+i*w/2,Y=v=>m.t+(hi-v)/(hi-lo)*h;let s='';
+ [-1,0,1,2,3,4].filter(v=>v>=lo&&v<=hi).forEach(v=>s+=`<line x1="${m.l}" x2="${m.l+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="var(--ink2)">×${fmt(2**v,v<0?1:0)}</text>`);
+ per.forEach((p,i)=>s+=`<text x="${X(i)}" y="${Hh-6}" font-size="12" text-anchor="${i===0?'start':i===2?'end':'middle'}" fill="var(--ink2)">${p}</text>`);
+ const ends=[];FN.forEach(n=>{const col=HI[n]||'var(--base)';const ys=F.map(f=>Y(Math.log2(f[n].ratio||1)));s+=`<path d="${ys.map((y,i)=>(i?'L':'M')+X(i)+','+y).join('')}" fill="none" stroke="${col}" stroke-width="${HI[n]?3:1.5}" opacity="${HI[n]?1:.8}"/>`+ys.map((y,i)=>`<circle cx="${X(i)}" cy="${y}" r="${HI[n]?5:3.5}" fill="${col}" stroke="var(--bg)" stroke-width="2"><title>${esc(n)} · ${esc(per[i])}: ×${fmt(F[i][n].ratio,1)}</title></circle>`).join('');ends.push({n,y:ys[2],col,v:F[2][n].ratio})});
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<15)ends[i].y=ends[i-1].y+15;
+ ends.forEach(e=>s+=`<text x="${X(2)+10}" y="${e.y+4}" font-size="${W<520?11:13}" fill="${HI[e.n]?'var(--ink)':'var(--ink2)'}" font-weight="${HI[e.n]?700:400}">${esc(W<520?e.n.split(' ')[0]:e.n)} ×${fmt(e.v,0)}</text>`);
+ sv.innerHTML=s});
+
+// ---------- score (categories x years)
+const cats=D.categories,cmx=Math.max(...cats.flatMap(c=>Object.values(D.cat_year[c]||{})));
+$('#score').innerHTML=cats.map(c=>{const cy=D.cat_year[c]||{},tt=Object.values(cy).reduce((a,b)=>a+b,0);return `<div class="staff"><div class="l">${esc(c)}<span>${fmt(tt)} menções</span></div><div class="t">${Object.entries(cy).map(([y,v])=>{const sz=5+Math.sqrt(v/cmx)*22;return `<i style="left:${(+y-1935)/39*100}%;width:${sz}px;height:${sz}px" title="${y}: ${v}"></i>`}).join('')}</div></div>`}).join('');
+const T=D.terms.filter(t=>t.cand>0);
+$('#t-terms').innerHTML=`<thead><tr><th>Termo</th><th>Tema</th><th class="n">Encontradas</th><th class="n">Confirmadas</th>${per.map(p=>`<th class="n">${esc(p)}</th>`).join('')}</tr></thead><tbody>`+T.map(t=>`<tr><td>${esc(t.lab)}${t.amb?' <span class="small">(ambíguo)</span>':''}</td><td>${esc(t.cat)}</td><td class="n">${fmt(t.cand)}</td><td class="n">${fmt(t.hist)}${t.topo?` <span class="small">+${t.topo} topon.</span>`:''}</td>${t.by.map(v=>`<td class="n">${v||'·'}</td>`).join('')}</tr>`).join('')+'</tbody>';
+
+// ---------- speakers
+const SP=D.speakers.filter(s=>!s.name.startsWith('(')).slice(0,14),spm=Math.max(...SP.map(s=>s.n));const xp=y=>(y-1935)/39*100;
+$('#speakers').innerHTML=SP.map(s=>`<div class="sp"><button data-sp="${esc(s.name)}" title="${esc(s.name)}">${esc(s.name)}</button><div class="tr"><s style="left:${xp(+s.first)}%;width:${Math.max(.5,xp(+s.last)-xp(+s.first))}%"></s><i style="left:${xp(+s.last)}%;width:${8+Math.sqrt(s.n/spm)*16}px;height:${8+Math.sqrt(s.n/spm)*16}px" title="${esc(s.first)}–${esc(s.last)}"></i></div><span class="v">${s.n}</span></div>`).join('')+`<div class="sp" aria-hidden="true" style="border:0"><span></span><div class="tr" style="height:18px">${[1935,1955,1974].map(y=>`<span style="position:absolute;left:${xp(y)}%;transform:translateX(${y===1935?'0':y===1974?'-100%':'-50%'});font-size:12px;color:var(--ink2)">${y}</span>`).join('')}</div><span></span></div>`;
+const pres=D.speakers.find(s=>s.name==='Presidente'),dep=SP.filter(s=>s.name!=='Presidente');$('#p-quem').textContent=`O Presidente da Assembleia aparece em ${pres?pres.n:0} passagens: abre sessões, lê o expediente, anuncia comemorações. Entre os deputados, nenhum domina: o mais assíduo, ${dep[0].name}, soma ${dep[0].n} passagens entre ${dep[0].first} e ${dep[0].last}; ${dep[1].name} junta ${dep[1].n}, quase todas num só discurso.`;
+$('#speakers').onclick=e=>{const b=e.target.closest('button[data-sp]');if(b){$('#q').value=b.dataset.sp;$('#fcls').value='hist';applyF();location.hash='arquivo'}};
+
+// ---------- months
+const MN=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];const MS=D.months.map(d=>({...d,r:d.docs?d.hist_pass/d.docs*100:0}));
+fig('f-months',(sv,W,Hh)=>{const m={l:30,r:4,t:16,b:24},w=W-m.l-m.r,h=Hh-m.t-m.b,mx=Math.max(...MS.map(d=>d.r))*1.15,bw=Math.min(24,w/12*.62);let s='';
+ for(let v=0;v<=mx;v+=10)s+=`<line x1="${m.l}" x2="${m.l+w}" y1="${m.t+h-v/mx*h}" y2="${m.t+h-v/mx*h}" stroke="var(--rule)"/><text x="${m.l-6}" y="${m.t+h-v/mx*h+4}" font-size="12" text-anchor="end" fill="var(--ink2)">${v}</text>`;
+ MS.forEach((d,i)=>{const x=m.l+(i+.5)*w/12;s+=`<path d="${colPath(x-bw/2,m.t+h,m.t+h-d.r/mx*h,bw)}" fill="${i===11?'var(--a)':'var(--base)'}"><title>${MN[i]}: ${fmt(d.r,1)} por 100 diários</title></path><text x="${x}" y="${Hh-6}" font-size="12" text-anchor="middle" fill="var(--ink2)">${W<420?MN[i][0]:MN[i]}</text>`});
+ sv.innerHTML=s+`<line x1="${m.l}" x2="${m.l+w}" y1="${m.t+h}" y2="${m.t+h}" stroke="var(--base)"/>`});
+const dec=MS[11],rest=MS.slice(0,11),restR=rest.reduce((a,b)=>a+b.hist_pass,0)/rest.reduce((a,b)=>a+b.docs,0)*100;const d1=(D.terms.find(t=>t.tid==='dez1')||{hist:0}).hist;
+$('#p-cal').innerHTML=`Se 1640 fosse sobretudo comemorado, Dezembro dispararia. Não dispara: ${fmt(dec.r,1)} passagens por 100 diários em Dezembro, contra ${fmt(restR,1)} no resto do ano (×${fmt(dec.r/restR,1)}). Em quarenta anos, «1.º de Dezembro» só aparece ${fmt(d1)} vezes com o sentido da Restauração.`;
+
+// ---------- vocabulary clouds
+const cloud=(title,arr)=>{const a=arr.slice(0,34),mx=Math.max(...a.map(r=>r.k)),mn=Math.min(...a.map(r=>r.k));const sh=[...a].sort((x,y)=>x.w.localeCompare(y.w,'pt'));
+ return `<div><h3>${esc(title)}</h3><div class="cloud">${sh.map(r=>{const t=Math.sqrt((r.k-mn)/(mx-mn||1));return `<button data-w="${esc(r.w)}" style="font-size:${(15+28*t).toFixed(1)}px;opacity:${(.55+.45*t).toFixed(2)}" title="${r.f} ocorrências · força ${fmt(r.k,0)}">${esc(r.w)}</button>`}).join(' ')}</div></div>`};
+$('#clouds').innerHTML=per.map(p=>cloud(p,D.keyness_period[p]||[])).join('');
+$('#clouds').onclick=e=>{const b=e.target.closest('button[data-w]');if(b){$('#q').value=b.dataset.w;$('#fcls').value='hist';applyF();location.hash='arquivo'}};
+$('#t-coll').innerHTML=`<thead><tr><th>Palavra</th><th class="n">Frequência</th><th class="n">Log-likelihood</th><th class="n">PMI</th></tr></thead><tbody>`+D.collocates.slice(0,25).map(r=>`<tr><td>${esc(r.w)}</td><td class="n">${r.f}</td><td class="n">${fmt(r.ll,1)}</td><td class="n">${fmt(r.pmi,2)}</td></tr>`).join('')+'</tbody>';
+
+// ---------- semantic map
+const CL=D.clusters,pts=CL.pts,cinfo=CL.info,pidx=Object.fromEntries(P.map(p=>[p.i,p]));let selC=-1;
+$('#leg-map').innerHTML=per.map((p,i)=>`<span><i style="background:${PCOL[i]}"></i>${esc(p)}</span>`).join('')+`<span>${fmt(pts.length)} passagens · ${CL.k} grupos</span>`;
+const mx0=Math.min(...pts.map(p=>p.x)),mx1=Math.max(...pts.map(p=>p.x)),my0=Math.min(...pts.map(p=>p.y)),my1=Math.max(...pts.map(p=>p.y));
+const drawMap=fig('f-map',(sv,W,Hh)=>{const X=x=>16+(x-mx0)/(mx1-mx0)*(W-32),Y=y=>16+(y-my0)/(my1-my0)*(Hh-32);
+ let s=pts.map((p,j)=>{const q=pidx[p.i];if(!q)return'';const on=selC<0||p.c===selC;return `<circle data-j="${j}" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${W<520?4:5.5}" fill="${PCOL[perOf(q.leg)]}" stroke="var(--bg)" stroke-width="1.5" opacity="${on?.95:.1}" style="cursor:pointer"/>`}).join('');
+ cinfo.forEach(c=>{const cp=pts.filter(p=>p.c===c.c);const cx=cp.reduce((a,b)=>a+X(b.x),0)/cp.length,cy=cp.reduce((a,b)=>a+Y(b.y),0)/cp.length;s+=`<text x="${Math.min(W-60,Math.max(60,cx))}" y="${cy}" font-size="${W<520?12:14}" font-weight="800" text-anchor="middle" fill="var(--ink)" style="pointer-events:none">${c.c+1}. ${esc(c.short||c.top[0])}</text>`});
+ sv.innerHTML=s;sv.querySelectorAll('circle').forEach(c=>{const p=pts[c.dataset.j],q=pidx[p.i];c.onmousemove=e=>showTip(e,`<b>${esc(q.date)}</b> · ${esc(q.sp||'')}<br>Grupo ${p.c+1}: ${esc(cinfo[p.c].short||'')}`);c.onmouseleave=hideTip;c.onclick=()=>{$('#map-pick').innerHTML=psgHTML(q)}})});
+$('#clusters').innerHTML=cinfo.map(c=>`<button class="card" data-c="${c.c}"><h3 style="font-size:18px">${c.c+1}. ${esc(c.name||c.short)}</h3><div class="small">${c.n} passagens · ${c.by.map((v,i)=>esc(per[i])+': '+v).join(' · ')}</div><div class="small" style="margin-top:6px">Palavras distintivas: ${esc(c.top.join(', '))}</div></button>`).join('');
+$('#clusters').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=+b.dataset.c;selC=selC===c?-1:c;document.querySelectorAll('#clusters .card').forEach(x=>x.style.outline=+x.dataset.c===selC?'2px solid var(--a)':'none');drawMap();const rp=pts[cinfo[c].rep];if(selC>=0&&rp)$('#map-pick').innerHTML='<div class="small">Passagem mais típica do grupo '+(c+1)+':</div>'+psgHTML(pidx[rp.i])};
+
+// ---------- word2vec
+if(D.w2v){const order=['restauracao','restauradores','independencia','castela','1640','djoao_iv','primeiro_dezembro','filipes','conjurados','aclamacao','braganca','patria'];const seeds=order.filter(k=>D.w2v.full[k]&&D.w2v.full[k].length);
+ const nice=k=>({djoao_iv:'D. João IV',primeiro_dezembro:'1.º de Dezembro',restauracao:'restauração',independencia:'independência',aclamacao:'aclamação',braganca:'Bragança',patria:'pátria',castela:'Castela'}[k]||k);
+ const pretty=w=>({'djoao iv':'D. João IV','primeiro dezembro':'1.º de Dezembro','vila vicosa':'Vila Viçosa','montes claros':'Montes Claros','alcacer quibir':'Alcácer Quibir'}[w]||w);
+ $('#w2v-read').innerHTML=`<b>O que mostram.</b> «Restauração» vive junto de <i>reconstrução, ressurgimento, restabelecimento, ressurreição</i>: é vocabulário da obra do regime, não de 1640. «Restauradores» tem por vizinhos <i>Areeiro, Entrecampos, Alameda</i> — estações de metro. «Independência» muda de companhia: <i>neutralidade</i> na II Guerra, <i>autodeterminação</i> na descolonização, <i>intangibilidade</i> e <i>sacrossanta</i> na guerra colonial. Palavras raras (1640, D. João IV) têm vizinhanças instáveis.`;
+ let cur=seeds[0];$('#w2v-seeds').innerHTML=seeds.map(k=>`<button data-k="${k}" aria-pressed="${k===cur}">${esc(nice(k))}</button>`).join('');
+ const cols=()=>{$('#w2v-cols').innerHTML=[['Corpus completo',D.w2v.full[cur]],...per.map(p=>[p,D.w2v.periods[p][cur]])].map(([t,a])=>`<div class="card"><h3 style="font-size:17px">${esc(t)}</h3>${a&&a.length?`<ol>${a.slice(0,10).map(r=>`<li>${esc(pretty(r.w))}<span>${fmt(r.s,2)}</span></li>`).join('')}</ol>`:'<p class="small">Palavra rara neste período.</p>'}</div>`).join('')};cols();
+ $('#w2v-seeds').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;cur=b.dataset.k;document.querySelectorAll('#w2v-seeds button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===cur));cols()};
+ const RS=['restauracao','restauradores','independencia','castela'].filter(k=>D.w2v.full[k]&&D.w2v.full[k].length);
+ $('#radials').innerHTML=RS.map((k,i)=>`<div class="card" style="padding:10px"><div class="fig" id="rad${i}" style="min-height:290px"></div></div>`).join('');
+ RS.forEach((k,i)=>fig('rad'+i,(sv,W,Hh)=>{const a=D.w2v.full[k].slice(0,12),cx=W/2,cy=Hh/2,R=Math.min(W*.5-40,Hh/2-22),smax=Math.max(...a.map(r=>r.s)),smin=Math.min(...a.map(r=>r.s));
+  let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--rule)"/><circle cx="${cx}" cy="${cy}" r="${R/2}" fill="none" stroke="var(--rule)"/>`;
+  a.forEach((r,j)=>{const ang=-Math.PI/2+j*2*Math.PI/a.length,d=R*(.52+.48*(smax-r.s)/((smax-smin)||1)),x=cx+d*Math.cos(ang),y=cy+d*Math.sin(ang),rt=Math.cos(ang)>=0;
+   g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--base)"/><circle cx="${x}" cy="${y}" r="4" fill="var(--a)"><title>${esc(pretty(r.w))}: ${fmt(r.s,2)}</title></circle><text x="${x+(rt?7:-7)}" y="${y+4}" font-size="12" text-anchor="${rt?'start':'end'}" fill="var(--ink)">${esc(pretty(r.w))}</text>`});
+  g+=`<text x="${cx}" y="${cy+5}" font-size="16" font-weight="800" text-anchor="middle" fill="var(--a)">${esc(nice(k))}</text>`;sv.innerHTML=g}));
+ const DR=[...D.drift].sort((a,b)=>b.d13-a.d13),dm=Math.max(...DR.map(r=>r.d13));
+ $('#drift').innerHTML=DR.map(r=>`<div class="sp" style="grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em"><span>${esc(r.w)}</span><div><div class="bar" style="width:${r.d13/dm*100}%;height:10px;background:${r.d13>=DR[1].d13?'var(--a)':'var(--base)'}"></div></div><span class="v">${fmt(r.d13,2)}</span></div>`).join('');
+}
+
+// ---------- network
+const N=D.network,nid=Object.fromEntries(N.nodes.map(n=>[n.id,n]));const nx0=Math.min(...N.nodes.map(n=>n.x)),nx1=Math.max(...N.nodes.map(n=>n.x)),ny0=Math.min(...N.nodes.map(n=>n.y)),ny1=Math.max(...N.nodes.map(n=>n.y));const dfm=Math.max(...N.nodes.map(n=>n.df)),em=Math.max(...N.edges.map(e=>e.n));
+fig('f-net',(sv,W,Hh)=>{const pad=W<520?46:80,X=x=>pad+(x-nx0)/(nx1-nx0)*(W-2*pad),Y=y=>30+(y-ny0)/(ny1-ny0)*(Hh-60);
+ let s=N.edges.map(e=>`<line data-a="${esc(e.a)}" data-b="${esc(e.b)}" x1="${X(nid[e.a].x)}" y1="${Y(nid[e.a].y)}" x2="${X(nid[e.b].x)}" y2="${Y(nid[e.b].y)}" stroke="var(--base)" stroke-width="${(.6+3*e.n/em).toFixed(2)}" opacity=".7"/>`).join('');
+ s+=N.nodes.map(n=>{const r=4+9*Math.sqrt(n.df/dfm);return `<g data-id="${esc(n.id)}" style="cursor:pointer"><circle cx="${X(n.x)}" cy="${Y(n.y)}" r="${r}" fill="var(--a)" stroke="var(--bg)" stroke-width="2"/><text x="${X(n.x)}" y="${Y(n.y)-r-4}" font-size="${W<520?11:13}" text-anchor="middle" fill="var(--ink)">${esc(n.w)}</text><circle cx="${X(n.x)}" cy="${Y(n.y)}" r="${r+10}" fill="transparent"/></g>`}).join('');
+ sv.innerHTML=s;const reset=()=>{hideTip();sv.querySelectorAll('line').forEach(l=>{l.setAttribute('stroke','var(--base)');l.setAttribute('opacity',.7)});sv.querySelectorAll('g[data-id]').forEach(h=>h.style.opacity=1)};
+ sv.querySelectorAll('g[data-id]').forEach(g=>{const on=e=>{const id=g.dataset.id,nb=new Set([id]);sv.querySelectorAll('line').forEach(l=>{const k=l.dataset.a===id||l.dataset.b===id;l.setAttribute('stroke',k?'var(--a)':'var(--base)');l.setAttribute('opacity',k?1:.1);if(k){nb.add(l.dataset.a);nb.add(l.dataset.b)}});sv.querySelectorAll('g[data-id]').forEach(h=>h.style.opacity=nb.has(h.dataset.id)?1:.18);showTip(e,`<b>${esc(nid[id].w)}</b><br>em ${nid[id].df} passagens · ${nb.size-1} ligações`)};g.onmouseenter=on;g.onclick=on;g.onmouseleave=reset})});
+
+// ---------- archive
+$('#fcat').innerHTML+=cats.map(c=>`<option>${esc(c)}</option>`).join('');$('#fper').innerHTML+=per.map(p=>`<option>${esc(p)}</option>`).join('');
+const LEX=D.lex;
+function psgHTML(p){if(!p)return'';let t=p.text,out='',k=0;const sp=[...p.t].sort((a,b)=>a[0]-b[0]);for(const [s,e,tid,f] of sp){if(s<k)continue;const ok=f==='hist'||f==='topo';out+=esc(t.slice(k,s))+`<mark class="${ok?'':'o'}" title="${esc((LEX[tid]||[tid])[0])}${ok?'':' (outro sentido)'}">${esc(t.slice(s,e))}</mark>`;k=e}out+=esc(t.slice(k));
+ const tc=[...new Set(p.t.filter(x=>x[3]==='hist'||x[3]==='topo').map(x=>(LEX[x[2]]||['',''])[1]))];
+ return `<div class="psg"><div class="meta"><b style="color:var(--ink)">${esc(p.date)}</b><span>${esc(p.leg)} Legislatura · n.º ${esc(p.num)}</span>${p.sp?`<span>${esc(p.sp)}</span>`:''}${p.cls==='topo'?'<span>toponímia</span>':''}<a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir no Diário${p.page?' · p. '+esc(p.page):''} ↗</a></div><div class="chips">${tc.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div><div class="txt">…${out}…</div></div>`}
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+P.forEach(p=>{p._n=norm(p.text+' '+(p.sp||''));p._c=new Set(p.t.filter(x=>x[3]==='hist'||x[3]==='topo').map(x=>(LEX[x[2]]||['',''])[1]));p._p=perOf(p.leg)});
+let shown=20,cur=[];
+function applyF(){const q=norm($('#q').value.trim()),cl=$('#fcls').value,ca=$('#fcat').value,pi=per.indexOf($('#fper').value);
+ cur=P.filter(p=>(!cl||p.cls===cl)&&(!ca||p._c.has(ca))&&(pi<0||p._p===pi)&&(!q||p._n.includes(q)||p.date.startsWith(q)));shown=20;drawArch()}
+function drawArch(){$('#arch-count').textContent=`${fmt(cur.length)} passagens`+(cur.length>shown?` · a mostrar ${fmt(shown)}`:'');$('#arch').innerHTML=cur.length?cur.slice(0,shown).map(psgHTML).join(''):'<p class="hint">Nenhuma passagem corresponde a estes filtros.</p>';$('#more').style.display=cur.length>shown?'':'none'}
+let tmr;$('#q').oninput=()=>{clearTimeout(tmr);tmr=setTimeout(applyF,200)};['#fcls','#fcat','#fper'].forEach(s=>$(s).onchange=applyF);
+$('#freset').onclick=()=>{$('#q').value='';$('#fcls').value='hist';$('#fcat').value='';$('#fper').value='';applyF()};$('#more').onclick=()=>{shown+=40;drawArch()};
+window.applyF=applyF;applyF();
+
+// ---------- data files
+const FILES=[['data/catalog/catalog.csv','2 684 linhas','Inventário: legislatura, sessão, número, data, páginas, URL'],['data/corpus/dan_leg01.zip … dan_leg11.zip','2 682 .txt','Texto integral OCR de cada diário, por legislatura'],['data/lexicon/lexicon.csv',D.terms.length+' linhas','Expressões regulares, categoria e ambiguidade de cada termo'],['data/annotations/overrides.json','revisões','Decisões manuais (chave: diário|offset|termo → classe)'],['data/interim/candidates.json',fmt(K.cand_pass)+' passagens','Todas as ocorrências candidatas com contexto'],['data/interim/occurrences.csv',fmt(K.cand_occ)+' linhas','Cada ocorrência: regra, previsão do modelo, probabilidade, similaridade'],['data/processed/passages.csv',fmt(P.length)+' linhas','Passagens finais (1640 + toponímia) com orador, página e URL'],['data/processed/series_by_year.csv','40 linhas','Contagens e taxas por ano'],['data/processed/*.csv','—','Legislaturas, meses, termos, sentidos, oradores, keyness, colocações, campos, rede, clusters, word2vec'],['site/','3 ficheiros','Este site: index.html + data.json + passages.json'],['README.md · METODOLOGIA.md','—','Guia, dicionário de dados e descrição técnica completa'],['scripts/','12 ficheiros','Pipeline Python + run_all.sh (reproduz este site) e --strict (variante restritiva)']];
+$('#t-files').innerHTML=`<thead><tr><th>Ficheiro</th><th>Tamanho</th><th>Conteúdo</th></tr></thead><tbody>`+FILES.map(f=>`<tr><td><code>${esc(f[0])}</code></td><td>${esc(f[1])}</td><td>${esc(f[2])}</td></tr>`).join('')+'</tbody>';
+
+// ---------- metro (method)
+const ST=[['m1','Catálogo','crawl_catalog.py'],['m2','Exportação','download.py'],['m3','Normalização','common.py'],['m4','Léxico','extract.py'],['m5','Regras + IA','classify.py'],['m6','Revisão','build_passages.py'],['m7','Análises','analyze.py'],['m8','Word2vec','w2v.py'],['m9','Site','index.html']];
+fig('f-metro',(sv,W,Hh,cont)=>{const vert=W<640;if(vert){const h=ST.length*58+20;if(cont.clientHeight!==h)cont.style.height=h+'px'}else if(cont.clientHeight!==220)cont.style.height='220px';const H2=vert?ST.length*58+20:220;
+ let s='';if(!vert){const y=110,x0=40,x1=W-40,dx=(x1-x0)/(ST.length-1);s+=`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="var(--a)" stroke-width="10" stroke-linecap="round"/>`;
+  ST.forEach((t,i)=>{const x=x0+i*dx,up=i%2===0;s+=`<a href="#${t[0]}"><circle cx="${x}" cy="${y}" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/><text x="${x}" y="${up?y-28:y+40}" font-size="14" font-weight="800" text-anchor="middle" fill="var(--ink)">${t[1]}</text><text x="${x}" y="${up?y-46:y+58}" font-size="11" text-anchor="middle" fill="var(--ink2)">${t[2]}</text></a>`})}
+ else{const x=30;s+=`<line x1="${x}" x2="${x}" y1="24" y2="${H2-24}" stroke="var(--a)" stroke-width="10" stroke-linecap="round"/>`;ST.forEach((t,i)=>{const y=30+i*58;s+=`<a href="#${t[0]}"><circle cx="${x}" cy="${y}" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/><text x="${x+24}" y="${y+1}" font-size="15" font-weight="800" fill="var(--ink)">${t[1]}</text><text x="${x+24}" y="${y+18}" font-size="12" fill="var(--ink2)">${t[2]}</text></a>`})}
+ sv.innerHTML=s});
+$('#method').innerHTML=methodHTML(D,P);
+}
+
+function methodHTML(D,P){const C=D.corpus,K=D.counts,cv=D.cv||{};const f=(x,d=2)=>Number(x).toLocaleString('pt-PT',{maximumFractionDigits:d,minimumFractionDigits:d});
+ const row=k=>cv[k]?`<tr><td>${k==='hist'?'Restauração (1640)':k==='topo'?'Toponímia':k==='regime'?'Sentido do regime':'Outro sentido'}</td><td class="n">${f(cv[k].precision)}</td><td class="n">${f(cv[k].recall)}</td><td class="n">${f(cv[k]['f1-score'])}</td><td class="n">${f(cv[k].support,0)}</td></tr>`:'';
+ const sec=(id,t,b)=>`<div id="${id}" style="margin-top:34px"><h3 style="font-size:24px">${t}</h3>${b}</div>`;
+ return `<div class="mcols">
+ <div>${sec('m1','1. Catálogo','<p>O catálogo <code>/catalogo/r2/dan</code> foi percorrido em três níveis (legislatura → sessão legislativa → número) com <code>urllib</code>, extraindo da tabela HTML de cada sessão o número, a data e o número de páginas. Resultado: 2 684 entradas (números ordinários e suplementos), de 10/01/1935 a 26/04/1974.</p>')}
+ ${sec('m2','2. Exportação do texto integral',`<p>Para cada número, um <code>POST /pagina/export</code> com <code>exportType=txt</code> e <code>exportControl=documentoCompleto</code> devolve o OCR de todas as páginas em <code>text/plain</code>. Três pedidos em paralelo, pausa de 0,3 s e recuo exponencial nos erros. ${f(C.docs,0)} de 2 684 números descarregados (2 recusados pelo servidor com HTTP 403); ${f(C.pages,0)} páginas, ${f(C.tokens,0)} palavras.</p>`)}
+ ${sec('m3','3. Normalização',`<p>Junção de hifenizações de fim de linha (<code>restau-\\nração</code>), compressão de espaços, e um texto paralelo normalizado — minúsculas, sem diacríticos (decomposição Unicode NFD), <code>º/°→o</code> — com correspondência caractere a caractere, para que cada ocorrência encontrada no texto normalizado aponte para o mesmo <i>offset</i> no original. A remoção de acentos funde a ortografia anterior e posterior ao Acordo de 1945 (<i>sôbre/sobre, Assemblea/Assembleia</i>).</p>`)}
+ ${sec('m4','4. Léxico e extração',`<p>${D.terms.length} expressões regulares em 7 categorias, incluindo variantes de OCR (<code>l.º de Dezembro</code>, <code>D. João lV</code>). Ocorrências a menos de 450 caracteres umas das outras são fundidas numa passagem, alargada até à fronteira de frase. O orador é o último padrão <code>O Sr. …: —</code> anterior. Resultado: ${f(K.cand_occ,0)} ocorrências candidatas em ${f(K.cand_pass,0)} passagens.</p>`)}</div>
+ <div>${sec('m5','5. Desambiguação: regras + embeddings + classificador',`<p><b>Regras</b> de alta precisão atribuem etiquetas fracas a cada ocorrência (janela de ±230 caracteres): âncoras fortes (1640, D. João IV, Castela, Filipes, conjurados…), contextos materiais (<i>obras de restauração da igreja</i>), do regime (<i>restauração financeira/nacional</i>), datas (<i>1 de Dezembro de 1958</i>), números (<i>1 640 contos</i>, páginas), topónimos. <b>Embeddings</b>: cada janela é codificada pelo <code>paraphrase-multilingual-mpnet-base-v2</code> (768 dimensões, normalizado). <b>Classificador</b>: regressão logística (<code>C=2</code>, <code>class_weight=balanced</code>) sobre embedding + termo (one-hot) + maiúscula inicial + densidade de dígitos, treinada nas etiquetas das regras, decide as ocorrências sem etiqueta. Uma similaridade de cosseno com 5 frases-protótipo sobre 1640 serve de sinal auxiliar.</p>
+ <div class="scroll"><table><thead><tr><th>Classe (validação cruzada, 5 partições)</th><th class="n">Precisão</th><th class="n">Recall</th><th class="n">F1</th><th class="n">n</th></tr></thead><tbody>${row('hist')}${row('topo')}${row('regime')}${row('other')}</tbody></table></div>`)}
+ ${sec('m6','6. Revisão manual',`<p>Foram lidas uma a uma todas as decisões positivas tomadas só pelo modelo, todas as negativas duvidosas (p > 0,15 ou similaridade > 0,5) e amostras aleatórias das regras. Os erros sistemáticos viraram regras (a «revolução de 5 de Dezembro» de 1917, números de página «1640 DIÁRIO DAS SESSÕES», o «Governo espanhol» contemporâneo); ${D.review.overrides} casos isolados foram corrigidos em <code>overrides.json</code>. Uma auditoria aleatória de 40 passagens finais encontrou cerca de 6 erros: conte com 15–20% de ruído e confirme no original antes de citar. O repositório inclui uma variante mais restritiva (<code>--strict</code>) que retira ~38 passagens duvidosas.</p>`)}
+ ${sec('m7','7. Análises',`<p>Frequências por milhão de palavras (denominador: palavras de todos os diários do ano). <b>Keyness</b>: log-likelihood de Dunning, G² = 2Σ O·ln(O/E), sobre janelas de ±300 caracteres em torno das menções contra o corpus do mesmo período. <b>Colocações</b>: janela ±8 palavras, PMI = log₂(O/E). <b>Rede</b>: coocorrência na mesma passagem, PMI > 0,35, layout de forças (networkx), comunidades por modularidade. <b>Campos lexicais</b>: 10 léxicos, razão entre a frequência nas passagens e no corpus. <b>Mapa semântico</b>: embeddings das passagens, k-means com k escolhido por silhueta (k=${D.clusters.k}, silhueta ${f(D.clusters.sil)}), projeção UMAP (cosseno, n_neighbors=15, min_dist=0,15), rótulos por c-TF-IDF e leitura das passagens representativas. <b>Páginas</b>: lidas nos cabeçalhos impressos conservados no OCR (${f(P.filter(p=>p.page).length,0)} de ${f(P.length,0)}).</p>`)}
+ ${sec('m8','8. Word2vec diacrónico',`<p>Gensim 4, skip-gram, 150 dimensões, janela 5, 5 amostras negativas, subamostragem 1e-4, <code>min_count</code> 8 (global) / 5 (períodos), 5–6 épocas. Um modelo global e três por período (I–III, IV–VII, VIII–XI Legislaturas), alinhados ao último por Procrustes ortogonal sobre o vocabulário comum mais frequente; deriva = 1 − cosseno. Expressões fixas unidas antes do treino (<code>d. joão iv</code>, <code>1.º de dezembro</code>, <code>vila viçosa</code>). O treino multi-thread não é determinístico: os vizinhos exatos variam ligeiramente entre execuções.</p>`)}
+ ${sec('m9','9. Site e ambiente',`<p>HTML, CSS e JavaScript sem bibliotecas; gráficos em SVG desenhados à medida do ecrã (ResizeObserver). Ambiente: Python 3.13, numpy 2.5, scikit-learn 1.9, sentence-transformers 6.3 (torch 2.15 CPU), gensim 4.4, umap-learn 0.6, networkx 3.7, pandas 3.0.</p><p><b>Limites.</b> O texto é OCR (erros como «tia» por «da»; tabelas omitidas como «[Ver Tabela na Imagem]»). O orador atribuído pode não ser o autor em pareceres e expediente. Uma passagem pode ter várias menções; cada gráfico diz o que conta.</p>`)}</div></div>`}
+}
+</script>
+</body>
+</html>
