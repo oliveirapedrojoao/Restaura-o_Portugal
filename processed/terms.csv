@@ -1,0 +1,48 @@
+tid,lab,cat,amb,cand,hist,topo,n_1935–1945,n_1945–1961,n_1961–1974
+restauracao,Restauração,O acontecimento,True,968,133,0,42,51,40
+comem_centenarias,Comemorações Centenárias (1940),Memória e comemoração,True,133,98,0,86,6,6
+joao4,D. João IV,Personagens,False,71,71,0,15,38,18
+y1640,1640,O acontecimento,True,65,53,0,19,18,16
+dez1,1.º de Dezembro,O acontecimento,True,207,44,1,16,15,13
+dominio_filipino,domínio filipino/castelhano/espanhol,Antecedentes (1580–1640),False,34,34,0,6,15,13
+guerra_rest,Guerra(s) da Restauração,Guerra da Restauração,False,22,22,0,9,8,5
+duplo_centenario,Duplo Centenário / Centenários (1940),Memória e comemoração,False,20,20,0,10,3,7
+alcacer,Alcácer Quibir,Antecedentes (1580–1640),False,18,18,0,2,10,6
+filipes,os Filipes,Antecedentes (1580–1640),False,11,11,0,3,5,3
+vila_vicosa,Vila Viçosa / Paço Ducal,Memória e comemoração,True,110,11,0,5,5,1
+restaur_indep,restaurar/restaurada a independência,O acontecimento,False,10,10,0,4,2,4
+restauradores,Restauradores,Os Restauradores,True,64,8,26,2,4,2
+perda_indep,perda da independência,Antecedentes (1580–1640),True,36,7,0,2,4,1
+y1580,1580,Antecedentes (1580–1640),True,32,7,0,3,2,2
+correia_sa,Salvador Correia de Sá,Império na Restauração,False,7,7,0,0,7,0
+indep_nacional_dez,independência + Dezembro,Memória e comemoração,True,10,7,0,1,6,0
+rev1640,revolução / movimento de 1640,O acontecimento,True,27,6,0,2,2,2
+ship,Sociedade Histórica da Independência,Memória e comemoração,False,6,6,0,0,3,3
+dia_indep,Dia da Restauração / da Independência,Memória e comemoração,True,11,6,0,2,3,1
+duque_braganca,Duque de Bragança,Personagens,True,98,5,0,1,3,1
+casa_braganca,Casa / dinastia de Bragança,Personagens,True,80,5,0,2,3,0
+conjurados,conjurados / conjura,Personagens,True,71,5,0,4,0,1
+luisa_gusmao,D. Luísa de Gusmão,Personagens,False,4,4,0,0,4,0
+montes_claros,Montes Claros,Guerra da Restauração,True,5,4,0,0,2,2
+linhas_elvas,Linhas de Elvas,Guerra da Restauração,False,4,4,0,1,2,1
+y1668,paz/tratado de 1668,Guerra da Restauração,True,26,4,0,0,0,4
+schomberg,Schomberg,Guerra da Restauração,False,4,4,0,4,0,0
+pernambuco,Restauração de Pernambuco / Guararapes,Império na Restauração,False,4,4,0,0,2,2
+pinto_ribeiro,João Pinto Ribeiro,Personagens,False,3,3,0,0,2,1
+ameixial,Ameixial,Guerra da Restauração,False,3,3,0,0,1,2
+sessenta_anos,sessenta anos de cativeiro/domínio,Antecedentes (1580–1640),False,3,3,0,0,3,0
+y1648,1648,Império na Restauração,True,22,3,0,0,3,0
+tricentenario,tricentenário (1940/1948),Memória e comemoração,True,14,3,0,0,3,0
+rec_indep,recuperar/reconquistar a independência,O acontecimento,True,9,1,0,0,0,1
+aclamacao,aclamação de D. João IV,O acontecimento,False,1,1,0,0,0,1
+vasconcelos,Miguel de Vasconcelos,Personagens,False,1,1,0,0,0,1
+antao_almada,D. Antão de Almada,Personagens,False,1,1,0,0,1,0
+montijo_bat,batalha do Montijo (1644),Guerra da Restauração,False,1,1,0,0,0,1
+uniao_iberica,União Ibérica / monarquia dual,Antecedentes (1580–1640),True,4,1,0,0,0,1
+rest_angola,Restauração de Angola (1648),Império na Restauração,False,1,1,0,0,1,0
+quarenta,os Quarenta (fidalgos/conjurados),Personagens,False,0,0,0,0,0,0
+miguel_almeida,D. Miguel de Almeida,Personagens,True,0,0,0,0,0,0
+mantua,Duquesa de Mântua / Vasconcelos,Personagens,False,0,0,0,0,0,0
+castelo_rodrigo,batalha de Castelo Rodrigo,Guerra da Restauração,False,0,0,0,0,0,0
+monumento_rest,Monumento aos Restauradores,Memória e comemoração,False,0,0,0,0,0,0
+praca_rest,Praça/Estação dos Restauradores,Memória e comemoração,False,5,0,5,0,0,0

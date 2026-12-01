@@ -1,0 +1,48 @@
+id,label,category,regex,ambiguous
+restauradores,Restauradores,Os Restauradores,\brestauradore?s?\b,True
+restauracao,Restauração,O acontecimento,\brestauraca[o0]\b,True
+restaur_indep,restaurar/restaurada a independência,O acontecimento,"\brestaur\w*\s+(?:a\s+|da\s+|de\s+)?(?:nossa\s+)?independencia|independencia\s+(?:\w+\s+){0,2}restaurad",False
+rec_indep,recuperar/reconquistar a independência,O acontecimento,"\b(?:recuper|reconquist|reav|readquir|reouv)\w*\s+(?:\w+\s+){0,2}independencia",True
+y1640,1640,O acontecimento,"(?<![\d.,$])1\s?640(?![\d$]|\s?\$|\s?contos|\s?hectares|\s?toneladas)",True
+dez1,1.º de Dezembro,O acontecimento,(?:\b(?:1|l|i)\s?\.?\s?o?|\bprimeiro)\s+de\s+dezembro\b,True
+rev1640,revolução / movimento de 1640,O acontecimento,"\b(?:revolucao|movimento|golpe|levantamento|insurreicao|jornada|gesto|feito|epopeia)\s+(?:\w+\s+){0,2}(?:de|do)\s+(?:1\s?640|dezembro)",True
+aclamacao,aclamação de D. João IV,O acontecimento,"\baclamaca[o0]\s+(?:\w+\s+){0,2}(?:d\.\s*joao|do\s+duque|de\s+el.rei|do\s+rei|do\s+novo\s+rei)",False
+joao4,D. João IV,Personagens,\b(?:d\.\s?|dom\s+|el.rei\s+(?:d\.\s?)?)?joao\s+(?:iv|lv|1v|4\.?\s?o|quarto)\b,False
+duque_braganca,Duque de Bragança,Personagens,\bduques?\s+de\s+braganca\b,True
+casa_braganca,Casa / dinastia de Bragança,Personagens,\b(?:casa|dinastia|sereníssima casa|serenissima casa)\s+de\s+braganca\b,True
+conjurados,conjurados / conjura,Personagens,\bconjura(?:dos?|cao|ca[o0]|\b),True
+quarenta,os Quarenta (fidalgos/conjurados),Personagens,\b(?:os\s+)?quarenta\s+(?:conjurados|fidalgos|conspiradores|herois|patriotas|nobres)\b,False
+vasconcelos,Miguel de Vasconcelos,Personagens,\bmiguel\s+de\s+vasconcel+os\b,False
+pinto_ribeiro,João Pinto Ribeiro,Personagens,\bjoao\s+pinto\s+ribeiro\b,False
+antao_almada,D. Antão de Almada,Personagens,\bantao\s+(?:vaz\s+)?de\s+almada\b,False
+miguel_almeida,D. Miguel de Almeida,Personagens,\bd\.\s?miguel\s+de\s+almeida\b,True
+luisa_gusmao,D. Luísa de Gusmão,Personagens,\bluisa\s+de\s+gusmao\b,False
+mantua,Duquesa de Mântua / Vasconcelos,Personagens,\bduquesa\s+de\s+mantua\b,False
+guerra_rest,Guerra(s) da Restauração,Guerra da Restauração,\b(?:guerras?|campanhas?|lutas?|batalhas?|soldados|herois|capitaes|generais|epoca|periodo|seculo|tempos?)\s+da\s+restauraca[o0]\b,False
+montes_claros,Montes Claros,Guerra da Restauração,\bmontes[\s-]+claros\b,True
+ameixial,Ameixial,Guerra da Restauração,\bameixial\b,False
+linhas_elvas,Linhas de Elvas,Guerra da Restauração,\blinhas\s+de\s+elvas\b,False
+castelo_rodrigo,batalha de Castelo Rodrigo,Guerra da Restauração,\bbatalha\s+de\s+castelo\s+rodrigo\b,False
+montijo_bat,batalha do Montijo (1644),Guerra da Restauração,\bbatalha\s+do\s+montijo\b,False
+y1668,paz/tratado de 1668,Guerra da Restauração,\b(?:paz|tratado)\s+(?:de\s+lisboa\s+)?de\s+1\s?668\b|\b1\s?668\b,True
+schomberg,Schomberg,Guerra da Restauração,\bschomb[eu]rg\b,False
+dominio_filipino,domínio filipino/castelhano/espanhol,Antecedentes (1580–1640),\b(?:dominio|dominacao|jugo|usurpacao|ocupacao|cativeiro|tirania|opressao|sujeicao)\s+(?:dos\s+)?(?:filipin[oa]s?|castelhan[oa]s?|espanhol|espanhola|de\s+castela|dos\s+filipes|de\s+espanha)\b,False
+filipes,os Filipes,Antecedentes (1580–1640),\b(?:os|dos|aos|pelos)\s+(?:tres\s+)?filipes\b,False
+sessenta_anos,sessenta anos de cativeiro/domínio,Antecedentes (1580–1640),\b(?:sessenta|60)\s+anos\s+de\s+(?:cativeiro|dominio|dominacao|jugo|usurpacao|sujeicao|escravidao|servidao|opressao|uniao|eclipse),False
+uniao_iberica,União Ibérica / monarquia dual,Antecedentes (1580–1640),\buniao\s+iberica\b|\bmonarquia\s+dual\b,True
+perda_indep,perda da independência,Antecedentes (1580–1640),"\bperd\w*\s+(?:\w+\s+){0,2}independencia\b",True
+y1580,1580,Antecedentes (1580–1640),"(?<![\d.,$])1\s?580(?![\d$]|\s?\$|\s?contos)",True
+alcacer,Alcácer Quibir,Antecedentes (1580–1640),\balcacer[\s-]*(?:quibir|kibir|quebir)\b,False
+rest_angola,Restauração de Angola (1648),Império na Restauração,\brestauraca[o0]\s+de\s+(?:angola|luanda|sao\s+tome|benguela)\b|\brestaurador\s+de\s+angola\b,False
+correia_sa,Salvador Correia de Sá,Império na Restauração,\bsalvador\s+correia\s+de\s+sa\b,False
+y1648,1648,Império na Restauração,"(?<![\d.,$])1\s?648(?![\d$]|\s?\$|\s?contos)",True
+pernambuco,Restauração de Pernambuco / Guararapes,Império na Restauração,\brestauraca[o0]\s+(?:de|do)\s+(?:pernambuco|brasil|baia|bahia)\b|\bguararapes\b|\binsurreicao\s+pernambucana\b|\bjoao\s+fernandes\s+vieira\b|\bvidal\s+de\s+negreiros\b,False
+duplo_centenario,Duplo Centenário / Centenários (1940),Memória e comemoração,"\bduplos?\s+centenarios?\b|\bcentenarios\s+(?:\w+\s+){0,3}(?:da\s+)?fundacao\s+e\s+(?:da\s+)?restauracao|\bcentenarios\s+de\s+(?:1940|1140)\b",False
+comem_centenarias,Comemorações Centenárias (1940),Memória e comemoração,\bcomemoracoes\s+(?:nacionais\s+)?centenarias\b|\bcentenarios\s+nacionais\b,True
+tricentenario,tricentenário (1940/1948),Memória e comemoração,\btricentenario\b,True
+monumento_rest,Monumento aos Restauradores,Memória e comemoração,\bmonumento\s+(?:aos|dos)\s+restauradores\b,False
+praca_rest,Praça/Estação dos Restauradores,Memória e comemoração,\b(?:praca|largo|avenida|estacao|cinema|teatro|zona|sitio|placa)\s+dos\s+restauradores\b,False
+ship,Sociedade Histórica da Independência,Memória e comemoração,\bsociedade\s+historica\s+da\s+independencia\b|\bpalacio\s+da\s+independencia\b|\bcomissao\s+(?:central\s+)?(?:do\s+)?1\s?\.?\s?o?\s+de\s+dezembro\b,False
+dia_indep,Dia da Restauração / da Independência,Memória e comemoração,\b(?:dia|festa|data|aniversario|comemoracao|comemoracoes|feriado)\s+da\s+(?:restauracao|independencia)\b,True
+indep_nacional_dez,independência + Dezembro,Memória e comemoração,"\bindependencia\b(?=.{0,120}\bdezembro\b)|\bdezembro\b(?=.{0,120}\bindependencia\b)",True
+vila_vicosa,Vila Viçosa / Paço Ducal,Memória e comemoração,\bvila\s+vicosa\b|\bpaco\s+ducal\b,True
