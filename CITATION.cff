@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Se usar estes dados ou este código, cite-os assim."
+title: "A Restauração de 1640 na Assembleia Nacional (1935–1974): análise textual computacional dos Diários das Sessões"
+authors:
+  - family-names: Oliveira
+    given-names: João Pedro
+version: 1.0.0
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/oliveirapedrojoao/restauracao-assembleia-nacional"
+keywords: [humanidades digitais, Estado Novo, Assembleia Nacional, Restauração, 1640, text mining, word2vec, embeddings]
